@@ -11,7 +11,7 @@ const { User, Match, Ball, Prediction, Chat, InningsSummary } = require('./model
   await Promise.all([User.init(), Match.init(), Ball.init(), Prediction.init(), Chat.init(), InningsSummary.init()]);
   await Match.updateOne({ matchId: 'demo' }, { $setOnInsert: { teamA: 'India', teamB: 'Australia' } }, { upsert: true });
   const app = express();
-  app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' }));
+  app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' || https://krikbuzz-livee.vercel.app/ }));
   app.use(express.json({ limit: '10kb' }));
   app.use('/api', require('./routes'));
   app.use((err, req, res, next) => {
