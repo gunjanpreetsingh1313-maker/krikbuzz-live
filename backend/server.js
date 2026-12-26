@@ -11,7 +11,28 @@ const { User, Match, Ball, Prediction, Chat, InningsSummary } = require('./model
   await Promise.all([User.init(), Match.init(), Ball.init(), Prediction.init(), Chat.init(), InningsSummary.init()]);
   await Match.updateOne({ matchId: 'demo' }, { $setOnInsert: { teamA: 'India', teamB: 'Australia' } }, { upsert: true });
   const app = express();
-  app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' || https://krikbuzz-livee.vercel.app/ }));
+const cors = require("cors");
+
+const allowedOrigins = [
+  "https://krikbuzz-livee.vercel.app",
+  "https://krikbuzz-livee-g4txqbsrl-coders-3699.vercel.app",
+  "http://localhost:3000",
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS: " + origin));
+      }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
   app.use(express.json({ limit: '10kb' }));
   app.use('/api', require('./routes'));
   app.use((err, req, res, next) => {
